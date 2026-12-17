@@ -13,6 +13,8 @@
   --paper: #efeadf;
   --kraft: #c49a6c;
   --signal: #2be36b;
+  /* Plot Twist's own accent, taken from the dot in its logo. */
+  --twist: #b7f23a;
 }
 
 @theme inline {
@@ -20,6 +22,7 @@
   --color-paper: var(--paper);
   --color-kraft: var(--kraft);
   --color-signal: var(--signal);
+  --color-twist: var(--twist);
   --font-sans: var(--font-archivo);
   --font-mono: var(--font-plex-mono);
 }
@@ -163,6 +166,19 @@ body {
   }
 }
 
+/* Mobile menu: each segment's type widens as it slides into its slot. Only a
+   `from` frame, so hover can still widen it further once it lands. */
+.menu-word {
+  animation: menu-word-unfold 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 60ms + 250ms);
+}
+
+@keyframes menu-word-unfold {
+  from {
+    --wdth: 62;
+  }
+}
+
 .focus-in {
   animation: focus-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--i) * 450ms + 150ms);
@@ -186,9 +202,39 @@ body {
   opacity: 0.85;
 }
 
+/* The studio telephone: a short burst of rings, then a long silence. */
+.phone-ring {
+  animation: phone-ring 4s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+@keyframes phone-ring {
+  0%,
+  24%,
+  100% {
+    transform: rotate(0deg);
+  }
+  2%,
+  6%,
+  10%,
+  14%,
+  18% {
+    transform: rotate(-14deg);
+  }
+  4%,
+  8%,
+  12%,
+  16%,
+  20% {
+    transform: rotate(14deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-letter,
-  .focus-in {
+  .focus-in,
+  .menu-word,
+  .phone-ring {
     animation: none;
   }
 }

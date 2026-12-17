@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/evolution", label: "The Evolution" },
   { href: "/what-we-do", label: "What We Do" },
   { href: "/work", label: "Our Work" },
+  { href: "/plot-twist", label: "Plot Twist" },
   { href: "/what-we-believe", label: "What We Believe" },
   { href: "/whats-next", label: "What’s Next" },
   { href: "/be-part-of-it", label: "Be Part of It" },
@@ -55,15 +56,6 @@ export function SiteHeader() {
           <Link href="/" className="font-medium" onClick={closeMenu}>
             Unfold
           </Link>
-          <button
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="site-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-            className="cursor-pointer uppercase lg:hidden"
-          >
-            {menuOpen ? "Close" : "Menu"}
-          </button>
           <nav aria-label="Primary" className="hidden gap-5 lg:flex">
             {LINKS.map(({ href, label }) => (
               <Link
@@ -77,13 +69,39 @@ export function SiteHeader() {
             ))}
           </nav>
         </div>
-        <span
-          aria-hidden="true"
-          className="flex items-center gap-2 tabular-nums"
-        >
-          <span className="size-2 animate-pulse rounded-full bg-white" />
-          <span ref={timecode}>00:00:00:00</span>
-        </span>
+        <div className="flex items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="flex items-center gap-2 tabular-nums"
+          >
+            <span className="size-2 animate-pulse rounded-full bg-white" />
+            <span ref={timecode}>00:00:00:00</span>
+          </span>
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="group pointer-events-auto -my-1.5 flex cursor-pointer items-center gap-2.5 rounded-full border border-white/50 py-1.5 pr-3 pl-3.5 uppercase transition-colors active:bg-white/15 lg:hidden"
+          >
+            {/* Label rolls from Menu to Close like a split-flap. */}
+            <span
+              aria-hidden="true"
+              className="relative h-[1lh] overflow-hidden"
+            >
+              <span className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-expanded:-translate-y-1/2">
+                <span>Menu</span>
+                <span>Close</span>
+              </span>
+            </span>
+            {/* Two bars that cross into an X. */}
+            <span aria-hidden="true" className="relative block h-2 w-3.5">
+              <span className="absolute inset-x-0 top-0 h-px bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
+              <span className="absolute inset-x-0 bottom-0 h-px bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
+            </span>
+          </button>
+        </div>
       </header>
       <SiteMenu
         id="site-menu"
